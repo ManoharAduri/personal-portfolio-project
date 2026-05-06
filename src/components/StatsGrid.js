@@ -1,3 +1,5 @@
+import styles from "./StatsGrid.module.css";
+
 export default function StatsGrid() {
   const stats = [
     { label: "Location", value: "Mumbai, India" },
@@ -7,11 +9,11 @@ export default function StatsGrid() {
   ];
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className={styles.grid}>
       {stats.map((item) => (
-        <div key={item.label} className="rounded-3xl bg-zinc-100 p-5 text-sm text-zinc-700 shadow-sm shadow-zinc-200/50 dark:bg-zinc-800 dark:text-zinc-200 dark:shadow-black/10">
-          <p className="font-semibold text-zinc-950 dark:text-zinc-100">{item.label}</p>
-          <p className="mt-2">{item.value}</p>
+        <div key={item.label} className={styles.card}>
+          <p className={styles.cardTitle}>{item.label}</p>
+          <p className={styles.cardText}>{item.value}</p>
         </div>
       ))}
     </div>
